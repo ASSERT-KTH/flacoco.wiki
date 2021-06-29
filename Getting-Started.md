@@ -41,3 +41,15 @@ Map<String, Double> susp = flacoco.runDefault();
 
 Full reference can be found under [API](https://github.com/SpoonLabs/flacoco/wiki/API).
 
+### Usage through the CLI
+
+Currently, there are two ways of using the flacoco cli. The following examples illustrate the aforementioned example:
+
+```bash
+java -cp 'target/flacoco-0.0.1-SNAPSHOT-jar-with-dependencies.jar' fr.spoonlabs.flacoco.FlacocoMain --projectpath examples/exampleFL1/FLtest1/
+```
+```bash
+java -jar target/flacoco-0.0.1-SNAPSHOT-jar-with-dependencies.jar --projectpath examples/exampleFL1/FLtest1/
+```
+
+Full reference can be found under [CLI](https://github.com/SpoonLabs/flacoco/wiki/CLI).
