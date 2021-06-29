@@ -1,0 +1,1 @@
+This wiki pages serves as the full reference of the flacoco CLI.
