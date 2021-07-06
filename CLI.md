@@ -2,13 +2,14 @@ Displayed below is the full reference of flacoco CLI. You can always obtain this
 
 ```
 Usage: FlacocoMain [-hVv] [--coverTest] [--testRunnerVerbose] [-c=<classpath>]
-                   [-f=<spectrumFormula>] [--format=<format>]
+                   [-f=<spectrumFormula>]
                    [--jacocoClasspath=<customJacocoClasspath>]
                    [--junitClasspath=<customJUnitClasspath>]
                    [--mavenHome=<mavenHome>] [-o=<output>] [-p=<projectPath>]
                    [--testRunnerJVMArgs=<testRunnerJVMArgs>]
                    [--testRunnerTimeoutInMs=<testRunnerTimeoutInMs>]
-                   [-w=<workspace>]
+                   [-w=<workspace>] [[--format=<format>] |
+                   --formatter=<customExporter>]
 Flacoco: fault localization
   -c, --classpath=<classpath>
                             Classpath of the project under analyzis.
@@ -16,19 +17,21 @@ Flacoco: fault localization
   -f, --formula=<spectrumFormula>
                             Spectrum formula to use. Valid values: OCHIAI
       --format=<format>     Format of the output. Valid values: CSV, JSON
+      --formatter=<customExporter>
+                            Path to java file of a custom FlacocoExporter.
   -h, --help                Show this help message and exit.
       --jacocoClasspath=<customJacocoClasspath>
-                            Classpath to jacoco dependencies
+                            Classpath to jacoco dependencies.
       --junitClasspath=<customJUnitClasspath>
-                            Classpath to junit dependencies
+                            Classpath to junit dependencies.
       --mavenHome=<mavenHome>
-                            Path to maven home
+                            Path to maven home.
   -o, --output=<output>     Path to the output file. If nothing is specified,
                               output will be printed to stdout.
   -p, --projectpath=<projectPath>
                             Path to the project to analyze.
       --testRunnerJVMArgs=<testRunnerJVMArgs>
-                            JVM args for test-runner's test execution VMs
+                            JVM args for test-runner's test execution VMs.
       --testRunnerTimeoutInMs=<testRunnerTimeoutInMs>
                             Timeout for each test execution with test-runner.
       --testRunnerVerbose   Test-runner verbose mode.
@@ -36,5 +39,30 @@ Flacoco: fault localization
   -V, --version             Print version information and exit.
   -w, --workspace=<workspace>
                             Path to the workspace directory of flacoco.
+```
 
+### Custom `FlacocoExporter`
+
+If the exporting options do not fit your needs, you can write your own `FlacocoExporter` and use pass it to `flacoco` in runtime.
+
+For example, below, we have implemented `OneLineExporter`, a `FlacocoExporter` implementation that writes the results all in one line:
+```java
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.util.Map;
+
+public class OneLineExporter implements fr.spoonlabs.flacoco.cli.export.FlacocoExporter {
+
+	@Override
+	public void export(Map<String, Double> results, OutputStreamWriter outputStream) throws IOException {
+		for (Map.Entry<String, Double> entry : results.entrySet()) {
+			outputStream.write(entry.getKey() + "," + entry.getValue());
+		}
+	}
+}
+```
+
+To use this formatter in runtime, we can simply provide the path to the `.java` file to `flacoco`:
+```bash
+java -jar target/flacoco-0.0.1-SNAPSHOT-jar-with-dependencies.jar -p "examples/exampleFL1/FLtest1/" --formatter "src/test/resources/OneLineExporter.java"
 ```
