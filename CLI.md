@@ -43,7 +43,7 @@ Flacoco: fault localization
 
 ### Custom `FlacocoExporter`
 
-If the exporting options do not fit your needs, you can write your own `FlacocoExporter` and use pass it to `flacoco` in runtime.
+If the exporting options do not fit your needs, you can write your own `FlacocoExporter` and pass it to `flacoco` in runtime.
 
 For example, below, we have implemented `OneLineExporter`, a `FlacocoExporter` implementation that writes the results all in one line:
 ```java
