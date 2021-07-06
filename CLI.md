@@ -1,11 +1,11 @@
 Displayed below is the full reference of flacoco CLI. You can always obtain this information by running flacoco with the option `--help`.
 
 ```
-Usage: FlacocoMain [-hVv] [--coverTest] [--testRunnerVerbose] [-c=<classpath>]
-                   [-f=<spectrumFormula>]
+Usage: FlacocoMain [-hVv] [--coverTest] [--testRunnerVerbose] [-o[=<output>]]
+                   [-c=<classpath>] [-f=<spectrumFormula>]
                    [--jacocoClasspath=<customJacocoClasspath>]
                    [--junitClasspath=<customJUnitClasspath>]
-                   [--mavenHome=<mavenHome>] [-o=<output>] [-p=<projectPath>]
+                   [--mavenHome=<mavenHome>] [-p=<projectPath>]
                    [--testRunnerJVMArgs=<testRunnerJVMArgs>]
                    [--testRunnerTimeoutInMs=<testRunnerTimeoutInMs>]
                    [-w=<workspace>] [[--format=<format>] |
@@ -26,8 +26,9 @@ Flacoco: fault localization
                             Classpath to junit dependencies.
       --mavenHome=<mavenHome>
                             Path to maven home.
-  -o, --output=<output>     Path to the output file. If nothing is specified,
-                              output will be printed to stdout.
+  -o, --output[=<output>]   Path to the output file. If no path is provided but
+                              the flag is, the result will be stored in
+                              flacoco_result.{extension}
   -p, --projectpath=<projectPath>
                             Path to the project to analyze.
       --testRunnerJVMArgs=<testRunnerJVMArgs>
