@@ -42,25 +42,14 @@ Flacoco: fault localization
                             Path to the workspace directory of flacoco.
 ```
 
-### Custom `FlacocoExporter`
+### Custom [`FlacocoExporter`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/cli/export/FlacocoExporter.java)
 
-If the exporting options do not fit your needs, you can write your own `FlacocoExporter` and pass it to `flacoco` in runtime.
+If the exporting options do not fit your needs, you can write your own [`FlacocoExporter`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/cli/export/FlacocoExporter.java) and pass it to `flacoco` in runtime.
 
-For example, below, we have implemented `OneLineExporter`, a `FlacocoExporter` implementation that writes the results all in one line:
+For example, below, we have implemented [`OneLineExporter`](https://github.com/SpoonLabs/flacoco/blob/master/src/test/resources/OneLineExporter.java), a [`FlacocoExporter`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/cli/export/FlacocoExporter.java) implementation that writes the results all in one line:
+
 ```java
-import java.io.IOException;
-import java.io.OutputStreamWriter;
-import java.util.Map;
-
-public class OneLineExporter implements fr.spoonlabs.flacoco.cli.export.FlacocoExporter {
-
-	@Override
-	public void export(Map<String, Double> results, OutputStreamWriter outputStream) throws IOException {
-		for (Map.Entry<String, Double> entry : results.entrySet()) {
-			outputStream.write(entry.getKey() + "," + entry.getValue());
-		}
-	}
-}
+https://github.com/SpoonLabs/flacoco/blob/master/src/test/resources/OneLineExporter.java
 ```
 
 To use this formatter in runtime, we can simply provide the path to the `.java` file to `flacoco`:
