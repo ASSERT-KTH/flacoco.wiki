@@ -8,9 +8,21 @@ Usage: FlacocoMain [-hVv] [--coverTest] [--testRunnerVerbose] [-o[=<output>]]
                    [--mavenHome=<mavenHome>] [-p=<projectPath>]
                    [--testRunnerJVMArgs=<testRunnerJVMArgs>]
                    [--testRunnerTimeoutInMs=<testRunnerTimeoutInMs>]
-                   [-w=<workspace>] [[--format=<format>] |
+                   [--threshold=<threshold>] [-w=<workspace>] [--binJavaDir
+                   [=<binJavaDir>...]]... [--binTestDir[=<binTestDir>...]]...
+                   [--srcJavaDir[=<srcJavaDir>...]]... [--srcTestDir
+                   [=<srcTestDir>...]]... [[--format=<format>] |
                    --formatter=<customExporter>]
+                   [[--junit4tests=<jUnit4Tests>]...
+                   [--junit5tests=<jUnit5Tests>]...]
 Flacoco: fault localization
+      --binJavaDir[=<binJavaDir>...]
+                            Paths to the directories containing java class
+                              files. Defaults to {projectpath}/target/classes
+      --binTestDir[=<binTestDir>...]
+                            Paths to the directories containing java test class
+                              files. Defaults to {projectpath}
+                              /target/test-classes
   -c, --classpath=<classpath>
                             Classpath of the project under analyzis.
       --coverTest           Indicates if coverage must also cover the tests.
@@ -31,15 +43,30 @@ Flacoco: fault localization
                               flacoco_result.{extension}
   -p, --projectpath=<projectPath>
                             Path to the project to analyze.
+      --srcJavaDir[=<srcJavaDir>...]
+                            Paths to the directories containing java source
+                              files. Defaults to {projectpath}/src/main/java
+      --srcTestDir[=<srcTestDir>...]
+                            Paths to the directories containing java test
+                              source files. Defaults to {projectpath}/src/test
       --testRunnerJVMArgs=<testRunnerJVMArgs>
                             JVM args for test-runner's test execution VMs.
       --testRunnerTimeoutInMs=<testRunnerTimeoutInMs>
                             Timeout for each test execution with test-runner.
+                              Must be greater than 0. Default value is 1000000
       --testRunnerVerbose   Test-runner verbose mode.
+      --threshold=<threshold>
+                            Threshold for suspiciousness score. Flacoco will
+                              only return suspicious results with score >
+                              threshold.
   -v                        Verbose mode.
   -V, --version             Print version information and exit.
   -w, --workspace=<workspace>
                             Path to the workspace directory of flacoco.
+Setting any of these options will result in test detection being bypassed.      --junit4tests=<jUnit4Tests>
+                            JUnit4 or JUnit3 tests to be ran.
+      --junit5tests=<jUnit5Tests>
+                            JUnit5 tests to be ran.
 ```
 
 ### Custom [`FlacocoExporter`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/cli/export/FlacocoExporter.java)
