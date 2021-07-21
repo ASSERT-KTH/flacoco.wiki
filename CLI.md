@@ -63,7 +63,8 @@ Flacoco: fault localization
   -V, --version             Print version information and exit.
   -w, --workspace=<workspace>
                             Path to the workspace directory of flacoco.
-Setting any of these options will result in test detection being bypassed.      --junit4tests=<jUnit4Tests>
+Setting any of these options will result in test detection being bypassed.
+      --junit4tests=<jUnit4Tests>
                             JUnit4 or JUnit3 tests to be ran.
       --junit5tests=<jUnit5Tests>
                             JUnit5 tests to be ran.
