@@ -1,8 +1,8 @@
 Displayed below is the full reference of flacoco CLI. You can always obtain this information by running flacoco with the option `--help`.
 
 ```
-Usage: FlacocoMain [-hVv] [--coverTest] [--testRunnerVerbose] [-o[=<output>]]
-                   [-c=<classpath>] [-f=<spectrumFormula>]
+Usage: FlacocoMain [-hVv] [--coverTest] [--includeZeros] [--testRunnerVerbose]
+                   [-o[=<output>]] [-c=<classpath>] [-f=<spectrumFormula>]
                    [--jacocoClasspath=<customJacocoClasspath>]
                    [--junitClasspath=<customJUnitClasspath>]
                    [--mavenHome=<mavenHome>] [-p=<projectPath>]
@@ -32,6 +32,8 @@ Flacoco: fault localization
       --formatter=<customExporter>
                             Path to java file of a custom FlacocoExporter.
   -h, --help                Show this help message and exit.
+      --includeZeros        Flag for including lines with a suspiciousness sore
+                              of 0.
       --jacocoClasspath=<customJacocoClasspath>
                             Classpath to jacoco dependencies.
       --junitClasspath=<customJUnitClasspath>
@@ -57,17 +59,20 @@ Flacoco: fault localization
       --testRunnerVerbose   Test-runner verbose mode.
       --threshold=<threshold>
                             Threshold for suspiciousness score. Flacoco will
-                              only return suspicious results with score >
-                              threshold.
+                              only return suspicious results with score >=
+                              threshold. Results with a score of 0 are only
+                              included if the -includeZeros flag is set.
   -v                        Verbose mode.
   -V, --version             Print version information and exit.
   -w, --workspace=<workspace>
                             Path to the workspace directory of flacoco.
-Setting any of these options will result in test detection being bypassed.
+
+Setting any of these options will result in test detection being bypassed.      
       --junit4tests=<jUnit4Tests>
                             JUnit4 or JUnit3 tests to be ran.
       --junit5tests=<jUnit5Tests>
                             JUnit5 tests to be ran.
+
 ```
 
 ### Custom [`FlacocoExporter`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/cli/export/FlacocoExporter.java)
