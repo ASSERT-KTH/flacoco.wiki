@@ -2,13 +2,16 @@ Displayed below is the full reference of flacoco CLI. You can always obtain this
 
 ```
 Usage: FlacocoMain [-hVv] [--coverTest] [--includeZeros] [--testRunnerVerbose]
-                   [-o[=<output>]] [-c=<classpath>] [-f=<spectrumFormula>]
+                   [-o[=<output>]] [-c=<classpath>]
+                   [--complianceLevel=<complianceLevel>] [-f=<spectrumFormula>]
                    [--jacocoClasspath=<customJacocoClasspath>]
                    [--junitClasspath=<customJUnitClasspath>]
                    [--mavenHome=<mavenHome>] [-p=<projectPath>]
+                   [--testDetectionStrategy=<testDetectionStrategy>]
                    [--testRunnerJVMArgs=<testRunnerJVMArgs>]
                    [--testRunnerTimeoutInMs=<testRunnerTimeoutInMs>]
-                   [--threshold=<threshold>] [-w=<workspace>] [--binJavaDir
+                   [--threshold=<threshold>] [-w=<workspace>]
+                   [--ignoredTests=<ignoredTests>]... [--binJavaDir
                    [=<binJavaDir>...]]... [--binTestDir[=<binTestDir>...]]...
                    [--srcJavaDir[=<srcJavaDir>...]]... [--srcTestDir
                    [=<srcTestDir>...]]... [[--format=<format>] |
@@ -25,6 +28,8 @@ Flacoco: fault localization
                               /target/test-classes
   -c, --classpath=<classpath>
                             Classpath of the project under analyzis.
+      --complianceLevel=<complianceLevel>
+                            Compliance level for Spoon. Default value is 8
       --coverTest           Indicates if coverage must also cover the tests.
   -f, --formula=<spectrumFormula>
                             Spectrum formula to use. Valid values: OCHIAI
@@ -32,6 +37,10 @@ Flacoco: fault localization
       --formatter=<customExporter>
                             Path to java file of a custom FlacocoExporter.
   -h, --help                Show this help message and exit.
+      --ignoredTests=<ignoredTests>
+                            Tests to be ignored during test execution. Both
+                              qualified class and qualified method names are
+                              supported.
       --includeZeros        Flag for including lines with a suspiciousness sore
                               of 0.
       --jacocoClasspath=<customJacocoClasspath>
@@ -51,6 +60,10 @@ Flacoco: fault localization
       --srcTestDir[=<srcTestDir>...]
                             Paths to the directories containing java test
                               source files. Defaults to {projectpath}/src/test
+      --testDetectionStrategy=<testDetectionStrategy>
+                            Strategy for test detection stage. Defaults to
+                              CLASSLOADER. Valid values: TEST_RUNNER,
+                              CLASSLOADER
       --testRunnerJVMArgs=<testRunnerJVMArgs>
                             JVM args for test-runner's test execution VMs.
       --testRunnerTimeoutInMs=<testRunnerTimeoutInMs>
@@ -66,7 +79,6 @@ Flacoco: fault localization
   -V, --version             Print version information and exit.
   -w, --workspace=<workspace>
                             Path to the workspace directory of flacoco.
-
 Setting any of these options will result in test detection being bypassed.      
       --junit4tests=<jUnit4Tests>
                             JUnit4 or JUnit3 tests to be ran.
