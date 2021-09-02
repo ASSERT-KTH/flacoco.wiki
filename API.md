@@ -6,7 +6,7 @@ This class serves as the main entry point of flacoco. It takes as a single param
 
 ### Default mode
 
-By default, the return `FlacocoResult` will be populated with a mapping between [`Location`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/api/result/Location.java) keys and [`Suspiciousness`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/api/result/Suspiciousness.java) values, as well as a set of failing [`TestMethod`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/core/test/method/TestMethod.java)s.
+By default, the return [`FlacocoResult`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/api/result/FlacocoResult.java) will be populated with a mapping between [`Location`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/api/result/Location.java) keys and [`Suspiciousness`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/api/result/Suspiciousness.java) values, as well as a set of failing [`TestMethod`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/core/test/method/TestMethod.java)s.
 
 These default results are obtainable through `getDefaultSuspiciousnessMap()` and `getFailingTests()` respectively.
 
