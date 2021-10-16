@@ -6,7 +6,9 @@ This class serves as the main entry point of flacoco. It takes as a single param
 
 ### Default mode
 
-By default, the returned [`FlacocoResult`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/api/result/FlacocoResult.java) will be populated with a mapping between [`Location`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/api/result/Location.java) keys and [`Suspiciousness`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/api/result/Suspiciousness.java) values, as well as a set of failing [`TestMethod`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/core/test/method/TestMethod.java)s.
+By default, the returned [`FlacocoResult`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/api/result/FlacocoResult.java) will be populated with a mapping between [`Location`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/api/result/Location.java) keys and [`Suspiciousness`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/api/result/Suspiciousness.java) values, as well as a set of failing [`TestMethod`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/core/test/method/TestMethod.java)s. 
+
+The mapping implementation relies on a [`LinkedHashMap`](https://docs.oracle.com/javase/8/docs/api/java/util/LinkedHashMap.html), meaning iteration over it is predictable and follows the defined descending order according to suspiciousness.
 
 These default results are obtainable through `getDefaultSuspiciousnessMap()` and `getFailingTests()` respectively.
 
@@ -24,7 +26,9 @@ Set<TestMethod> failingTestMethods = result.getFailingTests();
 
 ### [Spoon](https://github.com/INRIA/spoon) mode
 
-If the option `computeSpoonResults` is set in the config, the returned `FlacocoResult` will also be populated with a mapping between [`CtStatement`](https://spoon.gforge.inria.fr/mvnsites/spoon-core/apidocs/spoon/reflect/code/CtStatement.html) key and [`Suspiciousness`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/api/result/Suspiciousness.java) values. 
+If the option `computeSpoonResults` is set in the config, the returned `FlacocoResult` will also be populated with a mapping between [`CtStatement`](https://spoon.gforge.inria.fr/mvnsites/spoon-core/apidocs/spoon/reflect/code/CtStatement.html) key and [`Suspiciousness`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/api/result/Suspiciousness.java) values.
+
+The mapping implementation relies on a [`LinkedHashMap`](https://docs.oracle.com/javase/8/docs/api/java/util/LinkedHashMap.html), meaning iteration over it is predictable and follows the defined descending order according to suspiciousness.
 
 More information on how source code locations are mapped to `CtStatement`s can be found under [SpoonConverter](https://github.com/SpoonLabs/flacoco/wiki/SpoonConverter).
 
