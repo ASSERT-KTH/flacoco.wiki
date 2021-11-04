@@ -64,7 +64,7 @@ Full reference can be found under [API](https://github.com/SpoonLabs/flacoco/wik
 Currently, there are two ways of using the flacoco cli. The following examples illustrate the aforementioned example. Note that we omitted the family and spectrum formula options since they are the default.
 
 ```bash
-java -cp 'target/flacoco-1.0.0-jar-with-dependencies.jar' fr.spoonlabs.flacoco.FlacocoMain --projectpath examples/exampleFL1/FLtest1/
+java -cp 'target/flacoco-1.0.0-jar-with-dependencies.jar' fr.spoonlabs.flacoco.cli.FlacocoMain --projectpath examples/exampleFL1/FLtest1/
 ```
 ```bash
 java -jar target/flacoco-1.0.0-jar-with-dependencies.jar --projectpath examples/exampleFL1/FLtest1/
