@@ -92,6 +92,28 @@ Setting any of these options will result in test detection being bypassed.
                             JUnit5 tests to be ran.
 ```
 
+### Default Exporters
+
+By default, Flacoco can output the results in the JSON and CSV formats.
+
+The format is selected by using the `--format` option, followed by either `JSON` or `CSV`.
+
+##### JSON example
+
+```json
+[{"className":"fr.spoonlabs.FLtest1.Calculator","lineNumber":15,"suspiciousness":1.0},{"className":"fr.spoonlabs.FLtest1.Calculator","lineNumber":14,"suspiciousness":0.7071067811865475},{"className":"fr.spoonlabs.FLtest1.Calculator","lineNumber":12,"suspiciousness":0.5773502691896258},{"className":"fr.spoonlabs.FLtest1.Calculator","lineNumber":5,"suspiciousness":0.5},{"className":"fr.spoonlabs.FLtest1.Calculator","lineNumber":6,"suspiciousness":0.5},{"className":"fr.spoonlabs.FLtest1.Calculator","lineNumber":10,"suspiciousness":0.5}]
+```
+
+##### CSV example
+
+```csv
+fr.spoonlabs.FLtest1.Calculator,15,1.0
+fr.spoonlabs.FLtest1.Calculator,14,0.7071067811865475
+fr.spoonlabs.FLtest1.Calculator,12,0.5773502691896258
+fr.spoonlabs.FLtest1.Calculator,5,0.5
+fr.spoonlabs.FLtest1.Calculator,6,0.5
+fr.spoonlabs.FLtest1.Calculator,10,0.5
+```
 ### Custom [`FlacocoExporter`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/cli/export/FlacocoExporter.java)
 
 If the exporting options do not fit your needs, you can write your own [`FlacocoExporter`](https://github.com/SpoonLabs/flacoco/blob/master/src/main/java/fr/spoonlabs/flacoco/cli/export/FlacocoExporter.java) and pass it to `flacoco` in runtime.
