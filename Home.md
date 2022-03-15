@@ -71,3 +71,21 @@ java -jar target/flacoco-1.0.1-jar-with-dependencies.jar --projectpath examples/
 ```
 
 Full reference can be found under [CLI](https://github.com/SpoonLabs/flacoco/wiki/CLI).
+
+## Development Environment
+
+To run the test suite locally, it is necessary to take two steps beforehand.
+
+First, we must set the environment variable `SRC_VERSION`. 
+This is necessary as flacoco's development setup compiles and tests examples with different target versions.
+See our CI config for further info on the range of target versions: https://github.com/SpoonLabs/flacoco/blob/2a74fda24c1337280d03ec099fa3722f674ecdee/.github/workflows/tests.yml#L12
+
+Secondly, we must install the example projects on which flacoco will be run.
+
+For example, if we want to run the test suite with Java 8 as the target version, we must run:
+```bash
+export SRC_VERSION=8
+./.github/install_examples.sh
+mvn test
+```
+
