@@ -78,7 +78,7 @@ To run the test suite locally, it is necessary to take two steps beforehand.
 
 First, we must set the environment variable `SRC_VERSION`. 
 This is necessary as flacoco's development setup compiles and tests examples with different target versions.
-See our CI config for further info on the range of target versions: https://github.com/SpoonLabs/flacoco/blob/2a74fda24c1337280d03ec099fa3722f674ecdee/.github/workflows/tests.yml#L12
+See our [CI config](https://github.com/SpoonLabs/flacoco/blob/2a74fda24c1337280d03ec099fa3722f674ecdee/.github/workflows/tests.yml#L12) for further info on the range of target versions.
 
 Secondly, we must install the example projects on which flacoco will be run.
 
