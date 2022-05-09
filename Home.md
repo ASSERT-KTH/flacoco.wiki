@@ -11,7 +11,7 @@ flacoco's releases are available on Maven Central:
 <dependency>
   <groupId>com.github.spoonlabs</groupId>
   <artifactId>flacoco</artifactId>
-  <version>1.0.3</version>
+  <version>1.0.4</version>
 </dependency>
 ```
 
@@ -28,7 +28,7 @@ flacoco's snapshots are deployed on par with `master` on Sonatype:
 <dependency>
   <groupId>com.github.spoonlabs</groupId>
   <artifactId>flacoco</artifactId>
-  <version>1.0.4-SNAPSHOT</version>
+  <version>1.0.5-SNAPSHOT</version>
 </dependency>
 ```
 
