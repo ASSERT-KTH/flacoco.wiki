@@ -147,5 +147,5 @@ public class OneLineExporter implements fr.spoonlabs.flacoco.cli.export.FlacocoE
 
 To use this formatter in runtime, we can simply provide the path to the `.java` file to `flacoco`:
 ```bash
-java -jar target/flacoco-1.0.0-jar-with-dependencies.jar -p "examples/exampleFL1/FLtest1/" --formatter "src/test/resources/OneLineExporter.java"
+java -jar target/flacoco-1.0.6-jar-with-dependencies.jar -p "examples/exampleFL1/FLtest1/" --formatter "src/test/resources/OneLineExporter.java"
 ```
