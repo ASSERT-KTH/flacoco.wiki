@@ -11,7 +11,7 @@ flacoco's releases are available on Maven Central:
 <dependency>
   <groupId>com.github.spoonlabs</groupId>
   <artifactId>flacoco</artifactId>
-  <version>1.0.5</version>
+  <version>1.0.6</version>
 </dependency>
 ```
 
@@ -28,7 +28,7 @@ flacoco's snapshots are deployed on par with `master` on Sonatype:
 <dependency>
   <groupId>com.github.spoonlabs</groupId>
   <artifactId>flacoco</artifactId>
-  <version>1.0.6-SNAPSHOT</version>
+  <version>1.0.7-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -64,10 +64,10 @@ Full reference can be found under [API](https://github.com/SpoonLabs/flacoco/wik
 Currently, there are two ways of using the flacoco cli. The following examples illustrate the aforementioned example. Note that we omitted the family and spectrum formula options since they are the default.
 
 ```bash
-java -cp 'target/flacoco-1.0.5-jar-with-dependencies.jar' fr.spoonlabs.flacoco.cli.FlacocoMain --projectpath examples/exampleFL1/FLtest1/
+java -cp 'target/flacoco-1.0.6-jar-with-dependencies.jar' fr.spoonlabs.flacoco.cli.FlacocoMain --projectpath examples/exampleFL1/FLtest1/
 ```
 ```bash
-java -jar target/flacoco-1.0.5-jar-with-dependencies.jar --projectpath examples/exampleFL1/FLtest1/
+java -jar target/flacoco-1.0.6-jar-with-dependencies.jar --projectpath examples/exampleFL1/FLtest1/
 ```
 
 Full reference can be found under [CLI](https://github.com/SpoonLabs/flacoco/wiki/CLI).
